@@ -32,3 +32,4 @@ Va con el cambio 48 de Contraloría y el cambio «Colores tenues» de Tesorería
 - **v19:** bloque compartido al día con el cambio 55 (botón «+» con menú). El lanzador no tiene botón flotante, así que no cambia a la vista.
 - **v20:** bloque compartido al día con el cambio 57 (se retira el bento de indicadores). Sin cambio visible en el lanzador.
 - **v21:** bloque compartido al día con el cambio 58 (desplazamiento fluido).
+- **v22:** bloque compartido al día con el cambio 59 (desplazamiento sin bloqueos: sin transiciones de vista ni animación por scroll; vidrio liviano al desplazar).
