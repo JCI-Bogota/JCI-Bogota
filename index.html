@@ -476,6 +476,12 @@ header h1,.header .titulo{font-size:30px;letter-spacing:-.5px}
 .faq-caja .faq details{background:rgba(255,255,255,.5)}
 .faq-caja .faq summary{min-height:44px;font-size:14px}
 @media print{ .faq-caja{display:none} }
+/* ---------- Desplazamiento fluido (cambio 58) ----------
+   Medido: el desenfoque de vidrio en cada tarjeta e indicador trababa el desplazamiento en el computador, y el fondo fijo
+   (ondas y halos) lo trababa en el celular. El vidrio queda en lo que flota (barra, botones, avisos, ventanas); las tarjetas,
+   casi opacas, quedan sin desenfoque; y en el celular el fondo se desplaza con la página. */
+.kpi,.card,.lg-refracta .kpi,.lg-tactil .kpi{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (max-width:640px),(hover:none){ body{background-attachment:scroll!important} }
 /* ---------- Celular ---------- */
 @media(max-width:760px){
   header,.header{padding:14px 14px 12px;min-height:0;align-items:flex-start}
@@ -622,7 +628,7 @@ footer{text-align:center;font-size:12px;color:var(--sv-negro-75);padding:10px 20
     <details><summary>¿Cómo sé que tengo la última versión?</summary><p>El pie de esta página muestra la versión. Si hubo un cambio reciente y no lo ves, cierra la app del todo y vuelve a abrirla.</p></details>
   </div></details>
 </main>
-<footer>JCI Bogotá · Cámara Junior de Bogotá<br><span style="opacity:.7">Versión del 28-nov-2026 · v20</span></footer>
+<footer>JCI Bogotá · Cámara Junior de Bogotá<br><span style="opacity:.7">Versión del 28-nov-2026 · v21</span></footer>
 <script>
 var ICONOS = {
   moneda: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.4.7-2.4 1.8 0 2.7 5 1.3 5 4 0 1.1-1.1 1.9-2.6 1.9-1.2 0-2.2-.5-2.7-1.4M12 6.5V8m0 8v1.5"/>',
