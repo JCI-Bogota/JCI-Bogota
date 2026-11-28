@@ -475,6 +475,16 @@ header h1,.header .titulo{font-size:30px;letter-spacing:-.5px}
 @media (max-width:640px),(hover:none){ body{background-attachment:scroll!important} }
 /* Mientras se desplaza, el vidrio usa solo el desenfoque; la refracción (filtro que Chrome calcula sin la tarjeta gráfica) vuelve al detenerse (cambio 59) */
 html.pt-desplazando #navBar,html.pt-desplazando .toast,html.pt-desplazando button.btn.sec,html.pt-desplazando .pys-btn.sec,html.pt-desplazando .busq-limpiar{-webkit-backdrop-filter:var(--lg-desenfoque)!important;backdrop-filter:var(--lg-desenfoque)!important}
+/* ---------- Barra inferior del celular con el mismo vidrio líquido del computador (cambio 64) · IDÉNTICO en los tres ----------
+   Antes era vidrio esmerilado (blanco al 56-74 % con desenfoque de 14 px) y se veía lechosa. Ahora usa el vidrio claro de la barra
+   del computador: tinte casi transparente, desenfoque fino, reflejo y lupa en el canto (Chrome); al desplazar, solo desenfoque. */
+.tabbar{background:radial-gradient(160px 60px at var(--mx) var(--my),rgba(255,255,255,.45),transparent 70%),linear-gradient(180deg,var(--lg-tinte),var(--lg-tinte-2));
+  border:1px solid rgba(255,255,255,.7);box-shadow:var(--lg-canto),var(--lg-sombra);-webkit-backdrop-filter:var(--lg-desenfoque);backdrop-filter:var(--lg-desenfoque)}
+.lg-refracta .tabbar{-webkit-backdrop-filter:var(--lg-desenfoque);backdrop-filter:url(#jci-lupa) var(--lg-desenfoque)}
+html.pt-desplazando .tabbar{-webkit-backdrop-filter:var(--lg-desenfoque)!important;backdrop-filter:var(--lg-desenfoque)!important}
+.tabbar button:not(.on){color:var(--sv-negro);text-shadow:0 0 6px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,.9)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .tabbar{background:#fff} }
+@media (prefers-reduced-transparency:reduce){ .tabbar{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important} }
 /* ---------- Celular ---------- */
 @media(max-width:760px){
   header,.header{padding:14px 14px 12px;min-height:0;align-items:flex-start}
@@ -621,7 +631,7 @@ footer{text-align:center;font-size:12px;color:var(--sv-negro-75);padding:10px 20
     <details><summary>¿Cómo sé que tengo la última versión?</summary><p>El pie de esta página muestra la versión. Si hubo un cambio reciente y no lo ves, cierra la app del todo y vuelve a abrirla.</p></details>
   </div></details>
 </main>
-<footer>JCI Bogotá · Cámara Junior de Bogotá · <a href="privacidad.html" style="color:inherit;font-weight:700">Privacidad</a><br><span style="opacity:.7">Versión del 28-nov-2026 · v23</span></footer>
+<footer>JCI Bogotá · Cámara Junior de Bogotá · <a href="privacidad.html" style="color:inherit;font-weight:700">Privacidad</a><br><span style="opacity:.7">Versión del 28-nov-2026 · v24</span></footer>
 <script>
 var ICONOS = {
   moneda: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.4.7-2.4 1.8 0 2.7 5 1.3 5 4 0 1.1-1.1 1.9-2.6 1.9-1.2 0-2.2-.5-2.7-1.4M12 6.5V8m0 8v1.5"/>',
@@ -859,7 +869,7 @@ setTimeout(function(){
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(programar);
   programar();
   /* Reflejo que sigue al puntero (computador) o al dedo (celular) sobre el vidrio */
-  var VIDRIOS = '#navBar,.toast,button.btn,.pys-btn,.busq-btn,.busq-limpiar,.subnav button,.subnav2 button,a.card,button.card,.nav-burger,.kpi';
+  var VIDRIOS = '#navBar,.toast,button.btn,.pys-btn,.busq-btn,.busq-limpiar,.subnav button,.subnav2 button,a.card,button.card,.nav-burger,.kpi,.tabbar';
   function reflejo(e){
     var el = e.target.closest && e.target.closest(VIDRIOS);
     if (!el) return; var r = el.getBoundingClientRect();
