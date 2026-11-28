@@ -5,7 +5,7 @@
 - **Pie de página:** enlace «Privacidad».
 - **Service worker v23:** guarda la página de privacidad para abrirla sin conexión.
 
-La autorización se registra en Tesorería, con la cuenta de Google del miembro. El lanzador no tiene inicio de sesión, así que no puede guardar quién aceptó.
+La autorización se registra en Tesorería y en Contraloría, con la cuenta de Google del miembro. El lanzador no tiene inicio de sesión, así que no puede guardar quién aceptó.
 
 **Pasos:**
 1. Fusiona el PR.
