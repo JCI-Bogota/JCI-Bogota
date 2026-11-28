@@ -371,16 +371,7 @@ button.btn.dark{background:var(--tv-brillo),var(--tv-navy);color:#fff;text-shado
 .guia .puntos i.on{background:var(--sv-azul);width:22px;border-radius:4px}
 .guia .paso-n{font-size:12px;font-weight:600;color:var(--sv-azul);margin:0 0 4px}
 /* Bento retirado (cambio 57): en la rejilla automática descuadraba la fila; todos los indicadores ocupan lo mismo */
-/* Animación por scroll en CSS (sin JavaScript) donde el navegador la soporta */
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .kpi,.card:not(.revelar){animation:pt-aparece linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
-  }
-}
-@keyframes pt-aparece{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
-/* Transiciones de vista (morph): la barra de secciones queda quieta mientras el contenido cambia */
-#navBar{view-transition-name:pt-barra}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+/* Animación por scroll y transiciones de vista retiradas (cambio 59): trababan el desplazamiento y dejaban huecos en blanco */
 /* Escritorio: el menú de secciones se abre como mega menú (grupos con sus secciones) */
 @media (min-width:900px){
   #navDrawer.mega.abierto{top:84px;bottom:auto;left:50%;width:min(940px,94vw);max-height:78vh;overflow:auto;border-radius:24px;transform:translateX(-50%);
@@ -482,6 +473,8 @@ header h1,.header .titulo{font-size:30px;letter-spacing:-.5px}
    casi opacas, quedan sin desenfoque; y en el celular el fondo se desplaza con la página. */
 .kpi,.card,.lg-refracta .kpi,.lg-tactil .kpi{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @media (max-width:640px),(hover:none){ body{background-attachment:scroll!important} }
+/* Mientras se desplaza, el vidrio usa solo el desenfoque; la refracción (filtro que Chrome calcula sin la tarjeta gráfica) vuelve al detenerse (cambio 59) */
+html.pt-desplazando #navBar,html.pt-desplazando .toast,html.pt-desplazando button.btn.sec,html.pt-desplazando .pys-btn.sec,html.pt-desplazando .busq-limpiar{-webkit-backdrop-filter:var(--lg-desenfoque)!important;backdrop-filter:var(--lg-desenfoque)!important}
 /* ---------- Celular ---------- */
 @media(max-width:760px){
   header,.header{padding:14px 14px 12px;min-height:0;align-items:flex-start}
@@ -628,7 +621,7 @@ footer{text-align:center;font-size:12px;color:var(--sv-negro-75);padding:10px 20
     <details><summary>¿Cómo sé que tengo la última versión?</summary><p>El pie de esta página muestra la versión. Si hubo un cambio reciente y no lo ves, cierra la app del todo y vuelve a abrirla.</p></details>
   </div></details>
 </main>
-<footer>JCI Bogotá · Cámara Junior de Bogotá<br><span style="opacity:.7">Versión del 28-nov-2026 · v21</span></footer>
+<footer>JCI Bogotá · Cámara Junior de Bogotá<br><span style="opacity:.7">Versión del 28-nov-2026 · v22</span></footer>
 <script>
 var ICONOS = {
   moneda: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.4.7-2.4 1.8 0 2.7 5 1.3 5 4 0 1.1-1.1 1.9-2.6 1.9-1.2 0-2.2-.5-2.7-1.4M12 6.5V8m0 8v1.5"/>',
@@ -883,15 +876,16 @@ setTimeout(function(){
     var inc = null, luz = { x: -1, y: -1 }, pendLuz = false;
     function moverLuz(){
       pendLuz = false;
+      if (raiz.classList.contains('pt-desplazando')) return;   // en pausa mientras se desplaza
       var x, y;
       if (inc){ x = 50 + Math.max(-1, Math.min(1, inc.g / 35)) * 38; y = 10 + Math.max(-1, Math.min(1, (inc.b - 40) / 35)) * 30; }
       else { var t = (window.scrollY || 0) / 260; x = 50 + Math.sin(t) * 34; y = 8 + (Math.cos(t * 0.7) + 1) * 14; }
       x = Math.round(x); y = Math.round(y);
-      if (Math.abs(x - luz.x) < 1 && Math.abs(y - luz.y) < 1) return;
+      if (Math.abs(x - luz.x) < 3 && Math.abs(y - luz.y) < 3) return;
       luz.x = x; luz.y = y; raiz.style.setProperty('--mx', x + '%'); raiz.style.setProperty('--my', y + '%');
     }
     var pedirLuz = function(){ if (!pendLuz){ pendLuz = true; requestAnimationFrame(moverLuz); } };
-    window.addEventListener('scroll', pedirLuz, { passive: true });
+    /* cambio 59: el reflejo ya no se mueve con el desplazamiento (obligaba a repintar todo el vidrio en cada cuadro) */
     /* Android entrega la inclinación sin pedir permiso; el iPhone la pide, así que allí el reflejo se mueve solo con el desplazamiento */
     if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function')
       window.addEventListener('deviceorientation', function(e){ if (e.gamma == null) return; inc = { g: e.gamma, b: e.beta || 40 }; pedirLuz(); }, { passive: true });
@@ -949,6 +943,10 @@ var PT = (function patrones_(){
     if (b.getAttribute('data-menu')){ var m = bar.querySelector('.nav-burger'); if (m) m.click(); return; }
     var t = bar.querySelectorAll('.nav-tab')[Number(b.getAttribute('data-i'))]; if (t) t.click();
   });
+
+  /* ---- Mientras se desplaza, html lleva «pt-desplazando»: el vidrio se aligera y el reflejo se pausa (cambio 59) ---- */
+  var tDesp = null;
+  window.addEventListener('scroll', function(){ if (!raiz.classList.contains('pt-desplazando')) raiz.classList.add('pt-desplazando'); clearTimeout(tDesp); tDesp = setTimeout(function(){ raiz.classList.remove('pt-desplazando'); }, 180); }, { passive: true });
 
   /* ---- Barra de secciones que se oculta al bajar (celular) ---- */
   var ultY = window.pageYOffset;
@@ -1017,14 +1015,7 @@ var PT = (function patrones_(){
     [].forEach.call(d.closest('.faq').querySelectorAll('details[open]'), function(o){ if (o !== d) o.open = false; });
   }, true);
 
-  /* ---- Transiciones de vista (morph) al cambiar de sección ---- */
-  document.addEventListener('click', function(ev){
-    if (!ev.isTrusted || quieto || !document.startViewTransition) return;
-    var el = ev.target.closest && ev.target.closest('#navBar .nav-tab, #ptTabbar button:not([data-menu]), #sub2 button, .subnav2 button, #navDrawer button, .mega-secs a, .migas button');
-    if (!el) return;
-    ev.preventDefault(); ev.stopImmediatePropagation();
-    document.startViewTransition(function(){ el.click(); });
-  }, true);
+  /* Transiciones de vista retiradas (cambio 59): la «foto» de la página no incluye el vidrio, dejaba huecos en blanco y congelaba la página mientras duraba */
 
   /* ---- FAB «+» (cambio 55): con una acción la ejecuta; con varias, abre un menú con las acciones del rol ---- */
   function cerrarFab(){ var b = document.getElementById('ptFab'), m = document.getElementById('ptFabMenu'), v = document.getElementById('ptFabVelo');
