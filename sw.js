@@ -1,5 +1,5 @@
 /* Guarda la carcasa para abrir sin conexión. NO guarda los tableros: esos siempre se abren en vivo. La página y los .json se piden primero a la red. */
-const V = 'jci-launcher-v24', ARCHIVOS = ['./', './index.html', './privacidad.html', './logo.png', './logo-blanco.webp', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const V = 'jci-launcher-v25', ARCHIVOS = ['./', './index.html', './privacidad.html', './logo.png', './logo-blanco.webp', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(ARCHIVOS.map(a => c.add(a).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V && x !== 'jci-bandeja').map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -18,6 +18,20 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
 });
 
+/* Número sobre el ícono de la app (dic-2026): avisos sin leer, también con la app cerrada. La página deja en la caché
+   «jci-bandeja» lo que este celular ya leyó («insignia»: ids leídos y cuántos avisos generales siguen sin leer);
+   aquí se suman las notificaciones guardadas que no están leídas. Solo cuenta: nunca muestra montos ni textos. */
+function ponerInsigniaSW() {
+  if (!self.navigator || !self.navigator.setAppBadge) return Promise.resolve();
+  return caches.open('jci-bandeja').then(c => Promise.all([
+    c.match('bandeja').then(r => r ? r.json() : []).catch(() => []),
+    c.match('insignia').then(r => r ? r.json() : {}).catch(() => ({}))
+  ])).then(([l, ins]) => {
+    const leidos = (ins && ins.leidos) || [], n = Number((ins && ins.generalesNuevos) || 0) + (l || []).filter(x => x && x.id && leidos.indexOf(x.id) < 0).length;
+    return n > 0 ? self.navigator.setAppBadge(n) : self.navigator.clearAppBadge();
+  }).catch(() => {});
+}
+
 /* Notificaciones al celular (nivel 2). Los tableros mandan solo «datos» (titulo, texto, enlace) y aquí se muestran. */
 self.addEventListener('push', e => {
   let d = {};
@@ -30,7 +44,7 @@ self.addEventListener('push', e => {
     if (l.some(x => x.titulo === item.titulo && x.texto === item.texto && item.fecha - x.fecha < 864e5)) return null;   // mismo mensaje en menos de un día: no se repite
     l = [item].concat(l).slice(0, 30);
     return l && c.put('bandeja', new Response(JSON.stringify(l), { headers: { 'Content-Type': 'application/json' } }));
-  })).then(() => self.clients.matchAll({ includeUncontrolled: true })).then(cs => cs.forEach(c => c.postMessage({ tipo: 'bandeja' }))).catch(() => {});
+  })).then(ponerInsigniaSW).then(() => self.clients.matchAll({ includeUncontrolled: true })).then(cs => cs.forEach(c => c.postMessage({ tipo: 'bandeja' }))).catch(() => {});
   e.waitUntil(Promise.all([guardar, self.registration.showNotification(titulo, {
     body: String(d.texto || '').slice(0, 180), icon: 'icon-192.png', badge: 'icon-192.png', lang: 'es-CO',
     tag: String(d.etiqueta || 'jci') + '-' + Date.now(), data: { enlace: String(d.enlace || '') }

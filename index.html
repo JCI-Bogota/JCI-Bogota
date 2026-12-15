@@ -681,8 +681,19 @@ function pintarApp(a){
   else if(u){ l.insertAdjacentHTML('beforeend','<a class="card" data-id="'+esc(a.id)+'" data-base="'+esc(u)+'" href="'+esc(conPush(u))+'" target="_blank" rel="noopener">'+cuerpo+'<span class="ir">Abrir '+FLECHA+'</span></a>'); }
   else { l.insertAdjacentHTML('beforeend','<div class="card" aria-disabled="true">'+cuerpo+'<span class="pronto">Próximamente</span></div>'); }
 }
+/* Atajos del ícono (manifest «shortcuts», dic-2026): index.html?abrir=<id> abre ese tablero. Si es restringido y este
+   celular no tiene la clave, la pide primero. El tablero sigue validando la cuenta y el rol. */
+function abrirDesdeAtajo(){
+  var id=null;try{id=new URLSearchParams(location.search).get('abrir');}catch(e){}
+  if(!id)return;
+  try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
+  var app=APPS.filter(function(x){return x.id===id;})[0],u=app&&urlSegura(app.url);
+  if(!u)return;
+  if(app.restringida&&!habilitada(app.id)){pedirClave(app);return;}
+  location.href=conPush(u);
+}
 fetch('apps.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(cfg){
-  APPS=(cfg.apps||[]).filter(function(a){return a&&a.id;}); pintarApps();
+  APPS=(cfg.apps||[]).filter(function(a){return a&&a.id;}); pintarApps(); abrirDesdeAtajo();
 }).catch(function(){document.getElementById('lista').innerHTML='<div class="err">No pude cargar la lista de procesos. Revisa tu conexión e inténtalo de nuevo.</div>';});
 /* ── Avisos generales (avisos.json): iguales para todos, con fecha de inicio y fin. Lo leído se recuerda en este celular. ── */
 var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -691,12 +702,17 @@ function fechaTxt(ymd){var p=String(ymd).split('-');return p.length===3?Number(p
 function leidosGuardados(){try{return JSON.parse(localStorage.getItem('jci-avisos-leidos')||'[]');}catch(e){return [];}}
 function guardarLeidos(l){try{localStorage.setItem('jci-avisos-leidos',JSON.stringify(l.slice(-200)));}catch(e){}}
 function ponerInsignia(n){try{if(n>0&&navigator.setAppBadge)navigator.setAppBadge(n);else if(navigator.clearAppBadge)navigator.clearAppBadge();}catch(e){}}
-var AVISOS_ULT=[];
+var AVISOS_ULT=[],AVISOS_VISTOS=false;
+/* Para que sw.js pueda poner el número sobre el ícono con la app cerrada: lo leído en este celular y los avisos generales sin leer. */
+function guardarInsignia(leidos,generalesNuevos){
+  if(!('caches' in window))return;
+  caches.open('jci-bandeja').then(function(c){return c.put('insignia',new Response(JSON.stringify({leidos:(leidos||[]).slice(-200),generalesNuevos:generalesNuevos||0}),{headers:{'Content-Type':'application/json'}}));}).catch(function(){});
+}
 function pintarAvisos(lista){
   AVISOS_ULT=lista;
   var caja=document.getElementById('avisos'),cont=document.getElementById('lista-avisos'),btn=document.getElementById('leidos');
   var leidos=leidosGuardados(),nuevos=0;
-  if(!lista.length){cont.innerHTML='';caja.hidden=true;btn.hidden=true;ponerInsignia(0);return;}
+  if(!lista.length){cont.innerHTML='';caja.hidden=true;btn.hidden=true;ponerInsignia(0);guardarInsignia(leidos,0);return;}
   cont.innerHTML=lista.map(function(a){
     var nuevo=leidos.indexOf(a.id)<0; if(nuevo)nuevos++;
     var u=a.enlace&&urlSegura(a.enlace.url);
@@ -706,6 +722,8 @@ function pintarAvisos(lista){
       (a.recibido?'<span class="fecha">Recibido el '+esc(a.recibido)+'<button type="button" class="quitar" data-quitar="'+esc(a.id)+'">Quitar</button></span>':(a.desde||a.hasta)?'<span class="fecha">'+[a.desde?'Publicado el '+esc(fechaTxt(a.desde)):'',a.hasta?'visible hasta el '+esc(fechaTxt(a.hasta)):''].filter(Boolean).join(' · ')+'</span>':'')+'</article>';
   }).join('');
   caja.hidden=false; btn.hidden=!nuevos; ponerInsignia(nuevos);
+  guardarInsignia(leidos,lista.filter(function(a){return !a.recibido&&leidos.indexOf(a.id)<0;}).length);
+  if(location.hash==='#avisos'&&!AVISOS_VISTOS){AVISOS_VISTOS=true;try{caja.scrollIntoView({block:'start'});}catch(e){}}
   btn.onclick=function(){guardarLeidos(leidos.concat(lista.map(function(a){return a.id;})));pintarAvisos(lista);};
 }
 /* Avisos = avisos.json (generales) + las notificaciones que llegaron a este celular (las guarda sw.js en la «bandeja»). */
