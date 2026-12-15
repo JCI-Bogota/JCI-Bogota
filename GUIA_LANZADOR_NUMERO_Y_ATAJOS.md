@@ -44,3 +44,10 @@ Como las notificaciones de cada tablero ya son lo que cada rol tiene por atender
   - simulación del service worker (4 casos bien): avisos generales más notificaciones, los leídos no cuentan, un celular sin soporte no falla;
   - navegador simulado a 390 px (6 casos bien): el atajo de Tesorería abre el tablero, el de Contraloría pide la clave, «Avisos» guarda el contador, sin desborde y sin errores.
 - **No probado** en un celular real. Eso son los pasos 3 y 4.
+
+## Corrección: versión en el pie de página
+
+El PR 28 actualizó la app a la **v25**, pero el pie seguía diciendo «Versión del 28-nov-2026 · v24» porque ese texto estaba escrito a mano. Ahora:
+
+- dice **«Versión del 15-dic-2026 · v25»**;
+- si el celular todavía tiene una versión anterior guardada, el pie lo dice: «Versión publicada v25 · este celular tiene v24: cierra la app del todo y ábrela de nuevo».
