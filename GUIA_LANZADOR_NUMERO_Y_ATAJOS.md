@@ -34,7 +34,12 @@ Como las notificaciones de cada tablero ya son lo que cada rol tiene por atender
    - pide una «Prueba de notificación» desde un tablero y cierra la app;
    - el ícono debe mostrar el número;
    - abre la app, marca como leído, y el número debe desaparecer.
-4. **Android:** mantén presionado el ícono de la app y deben aparecer los tres atajos. Si no aparecen, quita la app de la pantalla de inicio y vuelve a instalarla desde Chrome; Android lee los atajos al instalar.
+4. **Android:** mantén presionado el ícono de la app y deben aparecer los atajos.
+   - Si no aparecen todavía, no hay que hacer nada: Chrome actualiza solo la app instalada cuando cambia el `manifest`. Lo revisa al abrir la app, como mucho una vez al día, y puede tardar uno o dos días.
+   - Los miembros no tienen que desinstalar ni reinstalar nada.
+   - Solo para verlo de inmediato en una prueba: quita el ícono y vuelve a instalar desde Chrome (no borra datos).
+   - *(Corregido el 18-dic-2026: antes esta guía decía que había que reinstalar.)*
+   - *(Los atajos cambiaron después: ver `GUIA_ATAJOS_DIRECTOS.md`.)*
 
 **Permisos nuevos:** ninguno. Usa el permiso de notificaciones que ya existe.
 

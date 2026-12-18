@@ -39,7 +39,7 @@ Notificaciones **personales** que llegan al celular aunque la app esté cerrada,
 **Reglas:**
 - **El bloqueo de Contraloría aplica igual:** mientras exista `DESTINO_UNICO`, sus notificaciones van solo a los dispositivos de afonseca@.
 - **Horario:** no se envía entre las 9 p. m. y las 7 a. m. Lo que se genera de noche sale a las 7 a. m. (excepto el resumen diario de Contraloría, que va solo a afonseca@).
-- **Límite:** máximo 2 notificaciones por persona al día por tablero.
+- **Sin tope diario (dic-2026):** si hay más avisos, llegan todos. La cola de la noche guarda hasta 600 y sale después de las 7 a. m.
 - **El texto no incluye montos ni datos sensibles en la pantalla bloqueada:** «Tienes un aviso de Tesorería», y el detalle al abrir.
 - **Siempre hay correo:** la notificación nunca reemplaza un correo que hoy es obligatorio.
 - **Códigos vencidos:** si Firebase responde que el código ya no existe, se desactiva solo.
