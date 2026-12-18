@@ -8,11 +8,17 @@ Al mantener presionado el ícono de la app (Android) aparecen estos 5 atajos, en
 |---|---|---|
 | **Mi situación** | Tesorería | La pestaña «Mi situación»: estado de cuenta, pagos, soportes y paz y salvo |
 | **Enviar soporte** | Tesorería | Lo mismo, y además baja hasta «Subir un soporte» y deja listo el botón para elegir la foto o el PDF |
+| **Avisos** | Lanzador | Los avisos y notificaciones recibidas |
 | **Contraloría · Panel** | Contraloría | Inicio › Panel |
 | **Mis obligaciones** | Contraloría | Mi espacio › Mis obligaciones |
-| **Avisos** | Lanzador | Los avisos y notificaciones recibidas |
 
-Los atajos genéricos «Tesorería» y «Contraloría» salen de la lista, porque Android muestra entre 4 y 5. Las tarjetas de los dos tableros siguen en la app.
+Los atajos genéricos «Tesorería» y «Contraloría» salen de la lista. Las tarjetas de los dos tableros siguen en la app.
+
+**Por qué este orden:**
+- Cada celular muestra una cantidad distinta de atajos. Algunos, como los Xiaomi, muestran solo 3.
+- Los 3 primeros son los que sirven a cualquier miembro.
+- Los de Contraloría van al final porque los usa una sola persona y piden clave.
+- En un celular que muestra solo 3, a Contraloría se entra por su tarjeta en la app.
 
 **Contraloría:**
 - Sus atajos siguen pidiendo la clave «Solo Contraloría» si el celular no la tiene.
@@ -30,7 +36,7 @@ Los atajos genéricos «Tesorería» y «Contraloría» salen de la lista, porqu
 
 1. **Tesorería** (PR 107): el tablero entiende `?ir=mi` y `?ir=soporte`.
 2. **Contraloría** (PR 93): el tablero entiende `?ir=panel` y `?ir=obl`.
-3. **Lanzador** (PR 30 y el PR de corrección): los atajos y la versión **v27**.
+3. **Lanzador** (PR 30, 31 y el del orden): los atajos y la versión **v28**.
 
 No importa el orden: si el lanzador se publica primero, los atajos abren cada tablero normal hasta que este se publique.
 
@@ -38,7 +44,7 @@ No importa el orden: si el lanzador se publica primero, los atajos abren cada ta
 
 1. Fusiona los PR de **Tesorería** y **Contraloría**. Espera que cada publicación termine en verde (crea la versión y la despliega sola).
 2. Fusiona el PR del **lanzador**. GitHub Pages lo publica en uno o dos minutos.
-3. En el celular Android, abre la app una vez y revisa el pie de página: debe decir **«Versión del 18-dic-2026 · v27»**. Si dice otra, cierra la app del todo y ábrela de nuevo.
+3. En el celular Android, abre la app una vez y revisa el pie de página: debe decir **«Versión del 18-dic-2026 · v28»**. Si dice otra, cierra la app del todo y ábrela de nuevo.
 4. Mantén presionado el ícono: deben aparecer los 5 atajos.
    - Si todavía salen los atajos anteriores, no hay que hacer nada: Chrome actualiza solo la app instalada. Revisa el `manifest` cuando se abre la app (como mucho una vez al día) y, si cambió, la actualiza sin preguntar. Puede tardar uno o dos días, y a veces Android espera a que el celular esté en Wi-Fi o cargando.
    - **Los miembros no tienen que desinstalar ni reinstalar nada.** Quien instale la app desde hoy la recibe ya con los atajos nuevos.
