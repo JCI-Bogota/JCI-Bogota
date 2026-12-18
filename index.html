@@ -693,8 +693,8 @@ function abrirDesdeAtajo(){
   if(app.restringida&&!habilitada(app.id)){pedirClave(app);return;}
   location.href=conIr(conPush(u),id,ir);
 }
-/* Atajos «Mi situación» y «Enviar soporte» (dic-2026): ?ir= le dice a Tesorería qué abrir. Solo valores conocidos. */
-var IR_VALIDOS={tesoreria:['mi','soporte']};
+/* Atajos directos (dic-2026): ?ir= le dice al tablero qué abrir. Tesorería: «Mi situación» y «Enviar soporte»; Contraloría: «Panel» y «Mis obligaciones». Solo valores conocidos. */
+var IR_VALIDOS={tesoreria:['mi','soporte'],contraloria:['panel','obl']};
 function conIr(u,id,ir){if(!ir||(IR_VALIDOS[id]||[]).indexOf(ir)<0)return u;try{var x=new URL(u);x.searchParams.set('ir',ir);return x.href;}catch(e){return u;}}
 fetch('apps.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(cfg){
   APPS=(cfg.apps||[]).filter(function(a){return a&&a.id;}); pintarApps(); abrirDesdeAtajo();

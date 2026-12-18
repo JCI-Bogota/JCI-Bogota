@@ -57,10 +57,23 @@
       ]
     },
     {
-      "name": "Tesorería",
-      "short_name": "Tesorería",
-      "description": "Abrir el tablero de Tesorería",
-      "url": "./index.html?abrir=tesoreria",
+      "name": "Contraloría · Panel",
+      "short_name": "Panel Contraloría",
+      "description": "Abrir Contraloría en Inicio › Panel",
+      "url": "./index.html?abrir=contraloria&ir=panel",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Mis obligaciones",
+      "short_name": "Mis obligaciones",
+      "description": "Abrir Contraloría en Mi espacio › Mis obligaciones",
+      "url": "./index.html?abrir=contraloria&ir=obl",
       "icons": [
         {
           "src": "icon-192.png",
@@ -74,19 +87,6 @@
       "short_name": "Avisos",
       "description": "Ver los avisos y notificaciones recibidas",
       "url": "./index.html#avisos",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Contraloría",
-      "short_name": "Contraloría",
-      "description": "Abrir el tablero de Contraloría",
-      "url": "./index.html?abrir=contraloria",
       "icons": [
         {
           "src": "icon-192.png",
