@@ -31,6 +31,32 @@
   ],
   "shortcuts": [
     {
+      "name": "Mi situación",
+      "short_name": "Mi situación",
+      "description": "Tu estado de cuenta, pagos y paz y salvo en Tesorería",
+      "url": "./index.html?abrir=tesoreria&ir=mi",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Enviar soporte",
+      "short_name": "Enviar soporte",
+      "description": "Subir el comprobante de un pago o la factura de un gasto",
+      "url": "./index.html?abrir=tesoreria&ir=soporte",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Tesorería",
       "short_name": "Tesorería",
       "description": "Abrir el tablero de Tesorería",
@@ -44,10 +70,10 @@
       ]
     },
     {
-      "name": "Contraloría",
-      "short_name": "Contraloría",
-      "description": "Abrir el tablero de Contraloría",
-      "url": "./index.html?abrir=contraloria",
+      "name": "Avisos",
+      "short_name": "Avisos",
+      "description": "Ver los avisos y notificaciones recibidas",
+      "url": "./index.html#avisos",
       "icons": [
         {
           "src": "icon-192.png",
@@ -57,10 +83,10 @@
       ]
     },
     {
-      "name": "Avisos",
-      "short_name": "Avisos",
-      "description": "Ver los avisos y notificaciones recibidas",
-      "url": "./index.html#avisos",
+      "name": "Contraloría",
+      "short_name": "Contraloría",
+      "description": "Abrir el tablero de Contraloría",
+      "url": "./index.html?abrir=contraloria",
       "icons": [
         {
           "src": "icon-192.png",
