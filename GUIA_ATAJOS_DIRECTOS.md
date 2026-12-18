@@ -30,7 +30,7 @@ Los atajos genéricos «Tesorería» y «Contraloría» salen de la lista, porqu
 
 1. **Tesorería** (PR 107): el tablero entiende `?ir=mi` y `?ir=soporte`.
 2. **Contraloría** (PR 93): el tablero entiende `?ir=panel` y `?ir=obl`.
-3. **Lanzador** (PR 30): los atajos y la versión **v26**.
+3. **Lanzador** (PR 30 y el PR de corrección): los atajos y la versión **v27**.
 
 No importa el orden: si el lanzador se publica primero, los atajos abren cada tablero normal hasta que este se publique.
 
@@ -38,9 +38,12 @@ No importa el orden: si el lanzador se publica primero, los atajos abren cada ta
 
 1. Fusiona los PR de **Tesorería** y **Contraloría**. Espera que cada publicación termine en verde (crea la versión y la despliega sola).
 2. Fusiona el PR del **lanzador**. GitHub Pages lo publica en uno o dos minutos.
-3. En el celular Android, abre la app una vez y revisa el pie de página: debe decir **«Versión del 18-dic-2026 · v26»**. Si dice otra, cierra la app del todo y ábrela de nuevo.
+3. En el celular Android, abre la app una vez y revisa el pie de página: debe decir **«Versión del 18-dic-2026 · v27»**. Si dice otra, cierra la app del todo y ábrela de nuevo.
 4. Mantén presionado el ícono: deben aparecer los 5 atajos.
-   - Si no aparecen: quita la app de la pantalla de inicio y vuelve a instalarla desde Chrome. Android lee los atajos al instalar.
+   - Si todavía salen los atajos anteriores, no hay que hacer nada: Chrome actualiza solo la app instalada. Revisa el `manifest` cuando se abre la app (como mucho una vez al día) y, si cambió, la actualiza sin preguntar. Puede tardar uno o dos días, y a veces Android espera a que el celular esté en Wi-Fi o cargando.
+   - **Los miembros no tienen que desinstalar ni reinstalar nada.** Quien instale la app desde hoy la recibe ya con los atajos nuevos.
+   - Solo si quieres verlo de inmediato para probar: quita el ícono y vuelve a instalar la app desde Chrome. Eso no borra la clave de Contraloría, los avisos leídos ni las notificaciones, porque esos datos son de Chrome y no del ícono.
+   - **No borres los datos del sitio:** eso sí borra la clave de Contraloría, los avisos leídos y el registro de notificaciones. Borrar solo la caché no hace daño, pero tampoco cambia los atajos.
 5. Prueba con una cuenta de miembro:
    - «Mi situación» abre esa pestaña.
    - «Enviar soporte» baja hasta «Subir un soporte».
